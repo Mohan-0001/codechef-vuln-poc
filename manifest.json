@@ -1,0 +1,33 @@
+{
+    "manifest_version": 3,
+    "name": "CodeChef Auto-Solver",
+    "version": "1.0.0",
+    "description": "Ctrl+G (DeepSeek via OpenRouter) on any CodeChef problem to auto-generate a solution",
+    "permissions": [
+        "activeTab",
+        "storage"
+    ],
+    "host_permissions": [
+        "https://openrouter.ai/*"
+    ],
+    "background": {
+        "service_worker": "background.js",
+        "type": "module"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "*://*.codechef.com/*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_idle"
+        }
+    ],
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "CodeChef Auto-Solver Settings"
+    },
+    "icons": {}
+}

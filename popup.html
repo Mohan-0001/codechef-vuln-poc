@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CodeChef Solver Settings</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 360px;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .header .icon {
+            font-size: 28px;
+        }
+
+        .header h1 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #f8fafc;
+            line-height: 1.2;
+        }
+
+        .header p {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 2px;
+        }
+
+        .section {
+            margin-bottom: 16px;
+            padding: 14px;
+            background: #1e293b;
+            border-radius: 10px;
+            border: 1px solid #334155;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .section-header .badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-openrouter {
+            background: rgba(168, 85, 247, 0.15);
+            color: #c084fc;
+            border: 1px solid rgba(168, 85, 247, 0.3);
+        }
+
+        .section-header .shortcut {
+            font-size: 11px;
+            color: #64748b;
+        }
+
+        .section-header .shortcut kbd {
+            background: #334155;
+            padding: 1px 5px;
+            border-radius: 3px;
+            font-family: 'Cascadia Code', 'Fira Code', monospace;
+            font-size: 10px;
+            color: #e2e8f0;
+            border: 1px solid #475569;
+        }
+
+        label {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            color: #94a3b8;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="password"] {
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 6px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: #f1f5f9;
+            font-size: 12px;
+            font-family: 'Cascadia Code', 'Fira Code', monospace;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="password"]:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
+        }
+
+        .btn {
+            width: 100%;
+            margin-top: 14px;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: #fff;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #60a5fa, #3b82f6);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .status {
+            margin-top: 12px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            text-align: center;
+            display: none;
+        }
+
+        .status.success {
+            display: block;
+            background: rgba(22, 163, 74, 0.15);
+            color: #4ade80;
+            border: 1px solid rgba(22, 163, 74, 0.3);
+        }
+
+        .status.error {
+            display: block;
+            background: rgba(220, 38, 38, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(220, 38, 38, 0.3);
+        }
+
+        .status.configured {
+            display: block;
+            background: rgba(22, 163, 74, 0.1);
+            color: #86efac;
+            border: 1px solid rgba(22, 163, 74, 0.2);
+        }
+
+        .shortcut-hint {
+            margin-top: 16px;
+            padding: 10px;
+            background: #1e293b;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .shortcut-hint .combo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .shortcut-hint kbd {
+            background: #334155;
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-family: 'Cascadia Code', 'Fira Code', monospace;
+            font-size: 11px;
+            color: #f8fafc;
+            border: 1px solid #475569;
+        }
+
+        .shortcut-hint .combo-label {
+            font-size: 10px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <span class="icon">⚡</span>
+        <div>
+            <h1>CodeChef Auto-Solver</h1>
+            <p>DeepSeek AI-powered competitive programming</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-header">
+            <span class="badge badge-openrouter">OpenRouter</span>
+            <span class="shortcut"><kbd>Ctrl</kbd>+<kbd>G</kbd></span>
+        </div>
+        <label for="groqKey">API Key</label>
+        <input type="password" id="groqKey" placeholder="sk-or-..." />
+    </div>
+
+    <button class="btn" id="saveBtn">Save API Key</button>
+
+    <div class="status" id="status"></div>
+
+    <div class="shortcut-hint">
+        <div class="combo">
+            <div><kbd>Ctrl</kbd> + <kbd>G</kbd></div>
+            <span class="combo-label">Solve via DeepSeek</span>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>
